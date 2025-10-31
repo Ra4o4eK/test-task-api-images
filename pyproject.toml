@@ -1,0 +1,12 @@
+[project]
+name = "test-task-api-images"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "aiohttp==3.9.5",
+    "asyncpg==0.29.0",
+    "pillow==10.4.0",
+    "pydantic-settings>=2.11.0",
+]
