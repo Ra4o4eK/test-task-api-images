@@ -3,7 +3,9 @@ import os
 from logging.handlers import RotatingFileHandler
 from contextvars import ContextVar
 
+
 current_route: ContextVar[str] = ContextVar("current_route", default="-")
+
 
 class RouteContextFilter(logging.Filter):
     def filter(self, record: logging.LogRecord) -> bool:
