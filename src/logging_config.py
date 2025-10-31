@@ -3,7 +3,6 @@ import os
 from logging.handlers import RotatingFileHandler
 from contextvars import ContextVar
 
-# Context variable to keep current route per request
 current_route: ContextVar[str] = ContextVar("current_route", default="-")
 
 class RouteContextFilter(logging.Filter):
@@ -12,7 +11,6 @@ class RouteContextFilter(logging.Filter):
             record.route = current_route.get()
         except LookupError:
             record.route = "-"
-        # Alias funcName to functionName in format
         if not hasattr(record, "functionName"):
             record.functionName = record.funcName
         return True
@@ -38,7 +36,6 @@ def setup_logging(log_dir: str, level: str = "INFO") -> None:
 
     root = logging.getLogger()
     root.setLevel(log_level)
-    # Clear existing handlers to avoid duplication when reloading
     root.handlers = []
     root.addHandler(file_handler)
     root.addHandler(stream_handler)
